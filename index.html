@@ -330,33 +330,6 @@
     box-shadow: 0 8px 20px rgba(201, 147, 58, 0.15);
   }
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--text-light);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    animation: fadeUp 1s ease 1.6s both;
-  }
-
-  .scroll-line {
-    width: 1px; height: 45px;
-    background: linear-gradient(180deg, var(--gold-light), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.4; transform: scaleY(1); }
-    50% { opacity: 1; transform: scaleY(1.2); }
-  }
-
   /* ─── DIVIDER ─── */
   .section-divider {
     display: flex;
@@ -855,7 +828,9 @@
   /* ─── RSVP MODAL ─── */
   .modal-overlay {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
     background: rgba(58, 42, 30, 0.6);
     backdrop-filter: blur(5px);
     z-index: 10000;
@@ -876,7 +851,7 @@
     background: var(--ivory);
     width: 95%;
     max-width: 560px;
-    max-height: 92vh;
+    max-height: 92dvh;
     border-radius: 20px;
     padding: 0;
     position: relative;
@@ -939,14 +914,16 @@
   /* Google Form iframe container */
   .gform-wrap {
     flex: 1;
-    overflow: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     position: relative;
   }
 
   .gform-wrap iframe {
     width: 100%;
-    height: 100%;
-    min-height: 540px;
+    height: 1575px;
+    min-height: 1575px;
     border: none;
     display: block;
     /* strip Google Forms default white bg so it blends */
@@ -1011,41 +988,6 @@
   }
   
   
-  /* ─── MUSIC TOGGLE ─── */
-  .music-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(5px);
-    border: 1px solid var(--gold-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    cursor: pointer;
-    z-index: 999;
-    box-shadow: 0 4px 15px rgba(201, 147, 58, 0.2);
-    transition: all 0.3s ease;
-  }
-  
-  .music-btn:hover {
-    transform: scale(1.1);
-    background: var(--gold);
-    color: white;
-  }
-  
-  .music-btn.playing {
-    animation: spinSlow 4s linear infinite;
-  }
-  
-  @keyframes spinSlow {
-    100% { transform: rotate(360deg); }
-  }
-
   /* ─── ANIMATIONS ─── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(30px); }
@@ -1088,12 +1030,6 @@
 </div>
 
 <div class="watermark-overlay"></div>
-
-<audio id="bg-music" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_03d98eb2b9.mp3?filename=wedding-piano-110022.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-btn" id="musicToggle" title="Play Music">🎵</button>
 
 <div class="petal-canvas" id="petalCanvas"></div>
 
@@ -1139,13 +1075,13 @@
   <div class="hero-date-badge">December 2026 · Nagpur & Faridabad</div>
 
   <h1 class="hero-names notranslate" translate="no">
-    Susmita 
+    Arpan 
     <span class="hero-heart">
       <svg width="0.75em" height="0.75em" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-bottom: 5px;">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
       </svg>
     </span> 
-    Arpan
+    Susmita
   </h1>
 
   <p class="hero-subtitle">
@@ -1184,10 +1120,6 @@
     <button onclick="openRSVP()" class="btn-primary">RSVP Now</button>
   </div>
 
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    Scroll
-  </div>
 </section>
 
 <section id="invite">
@@ -1198,7 +1130,7 @@
   <div class="invite-glass reveal reveal-delay-2">
     <p class="invite-poetry">
       In the gentle fragrance of rajanigandha and the joyous echo of uludhwani,<br>
-      <strong>Susmita</strong> and <strong>Arpan</strong> begin their journey as one.<br><br>
+      <strong>Arpan</strong> and <strong>Susmita</strong> begin their journey as one.<br><br>
       What started as a quiet glance has blossomed into<br>
       a bond celebrated across generations —<br>
       coloured with haldi, blessed by elders,<br>
@@ -1209,15 +1141,15 @@
     <div style="width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);margin:1.8rem auto;"></div>
 
     <div class="invite-family" style="line-height: 1.8;">
-      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 17pt; color: var(--text-mid);">Shri Bishwajit Dey & Smt. Vidhya Dey</strong><br>
-      <span style="font-size: 12pt;">joyfully invite you to witness and bless the wedding of their beloved daughter</span><br><br>
+      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 17pt; color: var(--text-mid);">Shri Sanjib Kumar Datta & Smt. Chaitali Datta</strong><br>
+      <span style="font-size: 12pt;">joyfully invite you to witness and bless the wedding of their beloved son</span><br><br>
       
-      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 18pt; color: var(--gold); font-weight: 600; letter-spacing: 0;">Susmita Dey</strong><br>
+      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 18pt; color: var(--gold); font-weight: 600; letter-spacing: 0;">Arpan Dutta</strong><br>
       <span style="font-size: 13pt; letter-spacing: 0.15em; text-transform: uppercase;">with</span><br>
-      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 18pt; color: var(--gold); font-weight: 600; letter-spacing: 0;">Arpan Dutta</strong><br><br>
+      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 18pt; color: var(--gold); font-weight: 600; letter-spacing: 0;">Susmita Dey</strong><br><br>
       
-      <span style="font-size: 12pt;">beloved son of</span><br>
-      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 17pt; color: var(--text-mid);">Shri Sanjib Kumar Datta & Smt. Chaitali Datta</strong>
+      <span style="font-size: 12pt;">beloved daughter of</span><br>
+      <strong style="font-family: 'Cormorant Garamond', serif; font-size: 17pt; color: var(--text-mid);">Shri Bishwajit Dey & Smt. Vidhya Dey</strong>
     </div>
   </div>
 </section>
@@ -1463,7 +1395,7 @@
     in laughter, in tears, in music, and in joy.
   </div>
 
-  <div class="closing-names reveal reveal-delay-1">Susmita & Arpan</div>
+  <div class="closing-names reveal reveal-delay-1">Arpan & Susmita</div>
 
   <div class="closing-date-row reveal reveal-delay-2">
     <div class="closing-date-item">
@@ -1494,7 +1426,7 @@
 </section>
 
 <footer>
-  <div class="footer-names">Susmita ♥ Arpan</div>
+  <div class="footer-names">Arpan ♥ Susmita</div>
   <div class="footer-note">December 2026 · Nagpur & Faridabad · With Love</div>
 </footer>
 
@@ -1507,7 +1439,7 @@
         <span class="modal-header-icon">💌</span>
         <div>
           <div class="modal-title">RSVP</div>
-          <div class="modal-subtitle">Susmita &amp; Arpan · December 2026</div>
+          <div class="modal-subtitle">Arpan &amp; Susmita · December 2026</div>
         </div>
       </div>
       <div class="close-modal" onclick="closeRSVP()" title="Close">×</div>
@@ -1526,11 +1458,13 @@
     <div class="gform-wrap">
       <iframe
         id="gform-iframe"
-        src="https://docs.google.com/forms/d/e/1FAIpQLScEf94TU1r2WMb3WEqZV2D7qu1SjdhIw9UkPyksz-PbeaRJ5Q/viewform?embedded=true" width="640" height="1575" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>"
-        title="RSVP Form"
+        src="https://docs.google.com/forms/d/e/1FAIpQLScEf94TU1r2WMb3WEqZV2D7qu1SjdhIw9UkPyksz-PbeaRJ5Q/viewform?embedded=true"
+        width="640"
+        height="1575"
         frameborder="0"
         marginheight="0"
         marginwidth="0"
+        title="RSVP Form"
         scrolling="auto"
         allowfullscreen>
         Loading RSVP form…
@@ -1540,7 +1474,7 @@
     <!-- Footer strip -->
     <div class="gform-notice">
       🔒 Responses are saved directly to a private Google Sheet · 
-      <a href="https://docs.google.com/spreadsheets/d/1cnbsOVtXkHR61yxbHZSyWPdSrwPlTfP6NZzi_ILIF5Q/edit?resourcekey=&gid=567891435#gid=567891435" target="_blank" rel="noopener">Open in full screen ↗</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScEf94TU1r2WMb3WEqZV2D7qu1SjdhIw9UkPyksz-PbeaRJ5Q/viewform" target="_blank" rel="noopener">Open in full screen ↗</a>
     </div>
 
   </div>
@@ -1661,24 +1595,6 @@ document.getElementById('rsvpModal').addEventListener('click', function(e) {
 // Close on Escape key
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeRSVP();
-});
-
-// ─── AUDIO PLAYER LOGIC ───
-const musicBtn = document.getElementById('musicToggle');
-const bgMusic = document.getElementById('bg-music');
-let isPlaying = false;
-
-musicBtn.addEventListener('click', () => {
-  if (isPlaying) {
-    bgMusic.pause();
-    musicBtn.classList.remove('playing');
-    musicBtn.innerText = '🔇';
-  } else {
-    bgMusic.play().catch(e => console.log("Audio play blocked by browser", e));
-    musicBtn.classList.add('playing');
-    musicBtn.innerText = '🎵';
-  }
-  isPlaying = !isPlaying;
 });
 
 // ─── PHOTO REEL LOGIC ───
